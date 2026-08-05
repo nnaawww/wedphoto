@@ -1,0 +1,122 @@
+/* --- Camera Page Styles --- */
+.camera-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#camera-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan video memenuhi layar tanpa merusak rasio */
+    transition: transform 0.3s ease; /* Animasi saat mirror mode diaktifkan */
+}
+
+/* Class untuk efek cermin */
+.mirrored {
+    transform: scaleX(-1);
+}
+
+/* Floating Controls di atas video */
+.camera-controls {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+.top-controls {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    z-index: 10;
+}
+
+/* Tombol ikon berbentuk lingkaran */
+.btn-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    padding: 0;
+}
+
+/* --- Countdown & Flash Effects --- */
+
+/* Lapisan untuk menampung teks countdown di tengah layar */
+.countdown-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Agar klik tembus ke bawah jika perlu */
+    z-index: 50;
+}
+
+.countdown-text {
+    font-size: 8rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    opacity: 0; /* Default disembunyikan */
+    margin: 0;
+}
+
+/* Efek flash putih di seluruh layar */
+.flash-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFFFFF;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Animasi untuk Countdown: Membesar lalu menghilang */
+.animate-pop {
+    animation: popFade 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes popFade {
+    0% { transform: scale(0.5); opacity: 0; }
+    20% { transform: scale(1.1); opacity: 1; }
+    50% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Animasi Flash (Kilat) */
+.animate-flash {
+    animation: flashEffect 0.8s ease-out forwards;
+}
+
+@keyframes flashEffect {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Utility untuk menyembunyikan elemen secara halus */
+.hidden {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+}

@@ -1,0 +1,105 @@
+/* --- Result Page Styles --- */
+.result-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.result-preview-wrapper {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-preview-img {
+    max-height: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 2px solid var(--glass-border);
+    object-fit: contain;
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 320px;
+}
+
+.loading-spinner {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    text-align: center;
+}
+
+/* Responsif Mobile Layout */
+@media (max-width: 768px) {
+    .result-container {
+        flex-direction: column;
+        overflow-y: auto;
+        justify-content: flex-start;
+    }
+
+    .result-preview-wrapper {
+        height: 50vh;
+    }
+
+    .result-actions {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+/* --- QR Code Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 380px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.qr-box {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.qr-box img, .qr-box canvas {
+    display: block;
+    margin: 0 auto;
+}
